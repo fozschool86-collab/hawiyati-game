@@ -57,12 +57,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .credits .c2{color:var(--muted);font-weight:700;font-size:.98rem;line-height:1.6}
 .credits .c2 b{color:var(--ink)}
 .crescent{color:var(--gold);font-size:1.1em}
-.forms-cta{margin:22px auto 0;max-width:860px;text-align:center;background:var(--gold-soft);border:2px solid var(--gold);border-radius:24px;padding:22px 20px;box-shadow:var(--shadow)}
-.forms-cta p{margin:0 0 14px;font-family:"Cairo";font-weight:900;font-size:clamp(1.15rem,3.6vw,1.45rem);color:var(--emerald-d);line-height:1.6}
-.forms-cta .forms-note{margin:12px 0 0;font-family:"Tajawal";font-weight:700;font-size:1rem;color:var(--muted)}
-.forms-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:14px 36px;border-radius:999px;background:var(--emerald);color:#fff;text-decoration:none;font-family:"Cairo";font-weight:900;font-size:1.25rem;box-shadow:0 8px 20px rgba(11,107,82,.35)}
-.forms-btn:hover{background:var(--emerald-d)}
-@media (prefers-color-scheme: dark){.forms-btn{color:#081c17}.forms-btn:hover{background:var(--emerald)}}
+.idcard .cert-label{font-family:"Cairo";font-weight:800;font-size:1rem;color:#ffe9b0;letter-spacing:.04em}
 
 /* ===== Progress + nav ===== */
 .stickybar{
@@ -258,9 +253,13 @@ section{margin-top:44px;scroll-margin-top:190px}
   border-radius:18px;padding:16px 20px;line-height:1.9;font-weight:700;
 }
 .closing .credit-box .who{font-family:"Cairo";font-weight:900;font-size:1.15rem;color:#ffd98a}
-details.teacher{margin-top:26px;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:6px 22px}
-details.teacher summary{cursor:pointer;font-family:"Cairo";font-weight:900;font-size:1.1rem;padding:14px 0;color:var(--emerald-d);min-height:48px}
-details.teacher ul{margin:0 0 18px;padding-inline-start:22px;font-weight:600;color:var(--muted);line-height:1.9}
+.visit-counter{
+  width:fit-content;max-width:100%;margin:18px auto 0;padding:7px 20px;text-align:center;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:999px;
+  color:var(--muted);font-family:"Cairo";font-weight:800;font-size:1rem;line-height:1.6;
+}
+.visit-counter[hidden]{display:none}
+.visit-counter b{color:var(--emerald-d);font-weight:900}
 .burst-star{position:fixed;z-index:200;pointer-events:none;color:var(--gold);font-size:26px;animation:burst 1s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(160deg) scale(.4);opacity:0}}
 </style>
@@ -281,12 +280,6 @@ details.teacher ul{margin:0 0 18px;padding-inline-start:22px;font-weight:600;col
   <div class="credits">
     <div class="c1"><span class="crescent">☾</span> إعداد المعلمة: فوز الوذناني <span class="crescent">☾</span></div>
     <div class="c2">المتوسطة الأولى لتحفيظ القرآن والمتوسطة الرابعة عشرة<br>مديرة المدرسة: <b>أسماء آل طالع</b></div>
-  </div>
-
-  <div class="forms-cta">
-    <p>قبل أن تبدئي اللعبة…</p>
-    <a class="forms-btn" href="https://forms.cloud.microsoft/r/kkG2U8Jgqz" target="_blank" rel="noopener noreferrer">✍️ اكتبي اسمك أولًا</a>
-    <p class="forms-note">سيُفتح النموذج في تبويب جديد، وبعد إرسال اسمك ارجعي إلى هذه الصفحة وابدئي اللعبة.</p>
   </div>
 
   <div class="stickybar">
@@ -358,7 +351,7 @@ details.teacher ul{margin:0 0 18px;padding-inline-start:22px;font-weight:600;col
   <!-- ===== Station 5 ===== -->
   <section id="station5">
     <div class="sec-head"><div class="sec-num">٥</div><h2>بطاقة هويتي</h2></div>
-    <p class="sec-sub">اصنعي بطاقتك الخاصة: اكتبي اسمك، واختاري عبارتك ولونك المفضل.</p>
+    <p class="sec-sub">وصلتِ للنهاية! اكتبي اسمك ليظهر على شهادتك، واختاري عبارتك ولونك المفضل.</p>
     <div class="card">
       <div class="builder">
         <div>
@@ -385,6 +378,7 @@ details.teacher ul{margin:0 0 18px;padding-inline-start:22px;font-weight:600;col
         <div class="idcard" id="idCard">
           <div class="moon">☾</div>
           <div class="ttl">هويّتي أعتزّ بها</div>
+          <div class="cert-label">✦ شهادة مشاركة واعتزاز ✦</div>
           <div class="name" id="cardName">اسم الطالبة</div>
           <div class="reason" id="cardReason">أعتزّ بديني لأنّ الله شرع لي عيدين جميلين أفرح بهما وأشكره عليهما.</div>
           <div class="stars-line" id="cardStars">★ نجومي: ٠ من ٢٣</div>
@@ -406,16 +400,7 @@ details.teacher ul{margin:0 0 18px;padding-inline-start:22px;font-weight:600;col
     </div>
   </div>
 
-  <details class="teacher">
-    <summary>للمعلمة: طريقة تشغيل المبادرة في الحصة</summary>
-    <ul>
-      <li>اعرضي الصفحة على شاشة الصف، وابدئي بسؤال افتتاحي: «ما أجمل ذكرى لك في عيد الفطر أو الأضحى؟»</li>
-      <li>في لعبة التصنيف والمواقف والمسابقة: تجيب الطالبات شفهيًا أو ببطاقات (أ / ب / ج) دون أجهزة، ثم تضغطين الإجابة التي اتفق عليها الصف.</li>
-      <li>النجوم في الأعلى تجمع نقاط الألعاب الثلاث (٢٣ نجمة)، ويمكن جعلها منافسة بين مجموعات الصف.</li>
-      <li>في الختام تصنع كل طالبة «بطاقة هويتي» باسمها، أو تكتب عبارتها على بطاقة ورقية تُعلَّق على لوحة الصف.</li>
-      <li>المدة المقترحة: حصة واحدة، أو أسبوع بأنشطة قصيرة في الإذاعة المدرسية.</li>
-    </ul>
-  </details>
+  <div class="visit-counter" id="visitCounter" hidden>عدد مرات الدخول: <b id="visitCount"></b></div>
 </div>
 
 <script>
@@ -693,6 +678,42 @@ document.getElementById("copyBtn").addEventListener("click",function(){
   }
 });
 refreshStars();
+
+/* ---------- visit counter (count only, no forms) ---------- */
+(function(){
+  var box = document.getElementById("visitCounter");
+  var out = document.getElementById("visitCount");
+  if (!box || !out || !window.fetch) return;
+  var KEY = "hawiyati-visit-counted";
+  var counted = false;
+  try { counted = window.sessionStorage.getItem(KEY) === "1"; } catch (e) { counted = false; }
+  var url = counted
+    ? "https://abacus.jasoncameron.dev/get/foz-hawiyati-game-2026/visits"
+    : "https://abacus.jasoncameron.dev/hit/foz-hawiyati-game-2026/visits";
+  if (!counted) {
+    try { window.sessionStorage.setItem(KEY, "1"); } catch (e) {}
+  }
+  var controller = window.AbortController ? new AbortController() : null;
+  var timer = controller ? setTimeout(function(){ controller.abort(); }, 6000) : null;
+  var options = { cache: "no-store" };
+  if (controller) options.signal = controller.signal;
+  fetch(url, options).then(function(res){
+    if (!res.ok) throw new Error("counter unavailable");
+    return res.json();
+  }).then(function(data){
+    if (timer) clearTimeout(timer);
+    var value = data && typeof data.value === "number" ? data.value : NaN;
+    if (!isFinite(value)) throw new Error("counter unavailable");
+    out.textContent = arNum(value);
+    box.hidden = false;
+  }).catch(function(){
+    if (timer) clearTimeout(timer);
+    if (!counted) {
+      try { window.sessionStorage.removeItem(KEY); } catch (e) {}
+    }
+    box.hidden = true;
+  });
+})();
 </script>
 </body>
 </html>
