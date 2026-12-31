@@ -57,6 +57,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .credits .c2{color:var(--muted);font-weight:700;font-size:.98rem;line-height:1.6}
 .credits .c2 b{color:var(--ink)}
 .crescent{color:var(--gold);font-size:1.1em}
+.forms-cta{margin:22px auto 0;max-width:860px;text-align:center;background:var(--gold-soft);border:2px solid var(--gold);border-radius:24px;padding:22px 20px;box-shadow:var(--shadow)}
+.forms-cta p{margin:0 0 14px;font-family:"Cairo";font-weight:900;font-size:clamp(1.15rem,3.6vw,1.45rem);color:var(--emerald-d);line-height:1.6}
+.forms-cta .forms-note{margin:12px 0 0;font-family:"Tajawal";font-weight:700;font-size:1rem;color:var(--muted)}
+.forms-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:14px 36px;border-radius:999px;background:var(--emerald);color:#fff;text-decoration:none;font-family:"Cairo";font-weight:900;font-size:1.25rem;box-shadow:0 8px 20px rgba(11,107,82,.35)}
+.forms-btn:hover{background:var(--emerald-d)}
+@media (prefers-color-scheme: dark){.forms-btn{color:#081c17}.forms-btn:hover{background:var(--emerald)}}
 
 /* ===== Progress + nav ===== */
 .stickybar{
@@ -275,6 +281,12 @@ details.teacher ul{margin:0 0 18px;padding-inline-start:22px;font-weight:600;col
   <div class="credits">
     <div class="c1"><span class="crescent">☾</span> إعداد المعلمة: فوز الوذناني <span class="crescent">☾</span></div>
     <div class="c2">المتوسطة الأولى لتحفيظ القرآن والمتوسطة الرابعة عشرة<br>مديرة المدرسة: <b>أسماء آل طالع</b></div>
+  </div>
+
+  <div class="forms-cta">
+    <p>قبل أن تبدئي اللعبة…</p>
+    <a class="forms-btn" href="https://forms.cloud.microsoft/r/kkG2U8Jgqz" target="_blank" rel="noopener noreferrer">✍️ اكتبي اسمك أولًا</a>
+    <p class="forms-note">سيُفتح النموذج في تبويب جديد، وبعد إرسال اسمك ارجعي إلى هذه الصفحة وابدئي اللعبة.</p>
   </div>
 
   <div class="stickybar">
